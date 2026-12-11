@@ -112,5 +112,10 @@
   const em = document.getElementById("email");
   em.href = "mailto:" + u + "@" + dmn + "?subject=" + encodeURIComponent("Market intelligence for our school");
 
+  // Count contact clicks as leads in Google Analytics
+  document.querySelectorAll('a[href="#contact"], #email').forEach(a => a.addEventListener("click", () => {
+    if (typeof gtag === "function") gtag("event", a.id === "email" ? "generate_lead" : "contact_click", { link_text: a.textContent.trim() });
+  }));
+
   document.getElementById("yr").textContent = new Date().getFullYear();
 })();
