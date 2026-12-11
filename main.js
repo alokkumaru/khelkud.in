@@ -95,11 +95,11 @@
   el("circle", { class: "asset-pulse", cx: C, cy: C, r: 16 });
   const ag = el("g", { class: "pop", style: "animation-delay:.4s" });
   el("rect", { class: "asset", x: C - 54, y: C - 12, width: 108, height: 24, rx: 12 }, ag);
-  el("circle", { cx: C - 41, cy: C, r: 4, fill: "#ff5a1f" }, ag);
+  el("circle", { cx: C - 41, cy: C, r: 4, fill: "#7fa2ff" }, ag);
   el("text", { class: "asset-label", x: C + 6, y: C + 3.8, "text-anchor": "middle" }, ag).textContent = "Your school";
 
   // Scroll reveal
-  const targets = document.querySelectorAll("section.wrap:not(.hero) > div, .contact-inner");
+  const targets = document.querySelectorAll(".block-head, .block-body, .contact-inner");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -110,7 +110,6 @@
   // Email, assembled client-side to keep simple scrapers off it
   const u = ["alok", "iitkgp22"].join("."), dmn = ["gmail", "com"].join(".");
   const em = document.getElementById("email");
-  em.textContent = u + "@" + dmn;
   em.href = "mailto:" + u + "@" + dmn + "?subject=" + encodeURIComponent("Market intelligence for our school");
 
   document.getElementById("yr").textContent = new Date().getFullYear();
