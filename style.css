@@ -123,6 +123,45 @@ h1 em { font-style: normal; color: var(--signal); }
 h2 { font-size: clamp(1.9rem, 2.9vw, 2.6rem); font-weight: 650; line-height: 1.04; letter-spacing: -.03em; }
 .sub { color: var(--ink-2); margin-top: 1rem; font-size: 1rem; }
 
+/* Decisions: ruled list beside a five-point cycle */
+.decide { padding: 3.5rem 0 3rem; border-top: 1px solid var(--rule); }
+.decide-head { text-align: center; max-width: 40rem; margin: 0 auto 2.2rem; }
+.decide-head .section-no { margin-bottom: .8rem; }
+.decide-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+.decide-list { list-style: none; border-top: 1px solid var(--rule); }
+.decide-list li { border-bottom: 1px solid var(--rule); }
+.decide-list button {
+  display: flex; gap: 1.2rem; width: 100%; text-align: left; padding: .8rem .2rem;
+  background: none; border: 0; cursor: pointer; font: inherit; color: inherit;
+}
+.decide-list button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 6px; }
+.decide-list svg {
+  flex: none; width: 26px; height: 26px; margin-top: .15rem; fill: none; stroke: var(--ink);
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s;
+}
+.decide-list strong { display: block; font-weight: 600; font-size: 1.04rem; transition: color .3s; }
+.decide-list span span { display: block; color: var(--ink-2); font-size: .93rem; line-height: 1.5; }
+.decide-list li.on svg { stroke: var(--signal); }
+.decide-list li.on strong { color: var(--signal); }
+.decide-more { margin-top: 1rem; font-size: .95rem; color: var(--muted); }
+.decide-more a { color: var(--signal); font-weight: 600; text-decoration: none; }
+.decide-more a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.wheel svg { display: block; width: 100%; height: auto; }
+.wheel-halo { fill: none; stroke: var(--rule); stroke-width: 1; opacity: .65; }
+.wheel-track { fill: none; stroke: var(--rule); stroke-width: 2; }
+.wheel-arc {
+  fill: none; stroke: var(--signal); stroke-width: 5; stroke-linecap: round;
+  transform-origin: 290px 244px; transition: transform .8s cubic-bezier(.65,0,.25,1);
+}
+.wheel-centre { font: 650 30px var(--display); letter-spacing: -.02em; fill: var(--ink); }
+.wheel-node { cursor: pointer; }
+.wheel-node circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: fill .3s .35s, stroke .3s .35s, r .3s .35s; }
+.wheel-node.on circle { fill: var(--signal); stroke: var(--signal); r: 14px; }
+.wheel-kicker { font: 500 10px var(--mono); letter-spacing: .12em; fill: var(--muted); }
+.wheel-name { font: 600 21px var(--display); fill: #96a1b8; transition: fill .3s .35s; }
+.wheel-node.on .wheel-name { fill: var(--ink); }
+
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .card {
@@ -138,14 +177,6 @@ h2 { font-size: clamp(1.9rem, 2.9vw, 2.6rem); font-weight: 650; line-height: 1.0
 }
 .card h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
 .card p { color: var(--ink-2); font-size: .97rem; }
-.draws {
-  margin-top: auto; padding-top: .9rem; border-top: 1px dashed var(--rule);
-  color: var(--muted); font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; line-height: 1.7;
-}
-.card-cta { background: var(--signal); border-color: var(--signal); color: #fff; justify-content: flex-end; }
-.card-cta p { color: rgba(255, 255, 255, .82); }
-.card-cta .mono { margin-top: .4rem; text-transform: uppercase; letter-spacing: .08em; }
-.card-cta:hover { border-color: var(--ink); }
 
 .pillar ul { list-style: none; }
 .pillar li {
@@ -220,6 +251,8 @@ td:last-child { color: var(--ink-2); white-space: normal; min-width: 15rem; }
   .cards, .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
+  .decide-body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .wheel { max-width: 520px; width: 100%; margin-inline: auto; }
   .hero { grid-template-columns: 1fr; padding-top: 2rem; gap: 2rem; }
   .map { max-width: 520px; margin-inline: auto; width: 100%; }
 }
@@ -229,6 +262,13 @@ td:last-child { color: var(--ink-2); white-space: normal; min-width: 15rem; }
   .contact-inner { padding: 5rem 0; }
   .foot { flex-direction: column; gap: .4rem; }
 }
+/* The wheel is drawn at 580 units wide, so its labels need enlarging on phones */
+@media (max-width: 600px) {
+  .wheel-kicker { font-size: 14px; letter-spacing: .06em; }
+  .wheel-name { font-size: 27px; }
+  .wheel-centre { font-size: 34px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .pop, .fade { opacity: 1 !important; transform: none !important; }

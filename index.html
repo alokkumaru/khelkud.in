@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -61,48 +61,51 @@
   </figure>
 </section>
 
-<section class="block wrap" id="decisions">
-  <header class="block-head">
+<section class="decide wrap" id="decisions">
+  <header class="decide-head">
     <p class="section-no mono">01</p>
     <h2>What we help you decide</h2>
     <p class="sub">Every engagement starts from a decision on your table, not a generic market report.</p>
   </header>
-  <div class="block-body cards">
-      <article class="card">
-        <span class="card-no mono">A</span>
-        <h3>Strategic direction</h3>
-        <p>Where is the catchment heading, and where should your school stand in it?</p>
-        <span class="draws mono">Growth · new entrants · positioning</span>
-      </article>
-      <article class="card">
-        <span class="card-no mono">B</span>
-        <h3>Fee change</h3>
-        <p>How much room is there to raise fees, and what would it cost you in goodwill?</p>
-        <span class="draws mono">Fee positioning · fee growth · sentiment</span>
-      </article>
-      <article class="card">
-        <span class="card-no mono">C</span>
-        <h3>Capacity increase</h3>
-        <p>When will you run out of seats, and is the demand there to fill a new block?</p>
-        <span class="draws mono">Enrolment trend · utilisation · empty seats</span>
-      </article>
-      <article class="card">
-        <span class="card-no mono">D</span>
-        <h3>Curriculum change</h3>
-        <p>Which board or programme do parents in your catchment want, and who already offers it?</p>
-        <span class="draws mono">Competitor offerings · parent voice</span>
-      </article>
-      <article class="card">
-        <span class="card-no mono">E</span>
-        <h3>Marketing investment</h3>
-        <p>Where are you winning or losing families, and which message will move them?</p>
-        <span class="draws mono">Sentiment drivers · parent voice · infra</span>
-      </article>
-      <a class="card card-cta" href="#contact">
-        <h3>Something else on your table?</h3>
-        <p>Tell us the decision. We'll tell you what evidence would settle it.</p>
-        <span class="mono">Reach out →</span>
-      </a>
+  <div class="decide-body">
+    <div>
+    <ul class="decide-list">
+      <li class="on">
+        <button type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/></svg>
+          <span><strong>Strategic direction</strong><span>Where is the catchment heading, and where should your school stand in it?</span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8.8 7.6h6.6M8.8 10.4h6.6M8.8 7.6h1.8c3.6 0 3.6 5.6 0 5.6H9.2l4.6 4"/></svg>
+          <span><strong>Fee change</strong><span>How much room is there to raise fees, and what would it cost you in goodwill?</span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l6-4 6 4v11M2.5 20h19M8 20v-5h4v5M19 4v6M16 7h6"/></svg>
+          <span><strong>Capacity increase</strong><span>When will you run out of seats, and is the demand there to fill a new block?</span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.8 4.8 6.8 4.5 3.5 5v13c3.3-.5 6.3-.2 8.5 1.5 2.2-1.7 5.2-2 8.5-1.5V5c-3.3-.5-6.3-.2-8.5 1.5zM12 6.5v13"/></svg>
+          <span><strong>Curriculum change</strong><span>Which board or programme do parents in your catchment want, and who already offers it?</span></span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4.5v-13L7 10zM7.5 14l1.2 5.5h2.6L10.2 15M18.5 9.5c1.3 1.4 1.3 3.6 0 5"/></svg>
+          <span><strong>Marketing investment</strong><span>Where are you winning or losing families, and which message will move them?</span></span>
+        </button>
+      </li>
+    </ul>
+    <p class="decide-more">Something else on your table? <a href="#contact">Reach out →</a></p>
+    </div>
+    <figure class="wheel">
+      <svg id="wheel" viewBox="0 0 580 480" role="img" aria-label="The five decisions arranged in a cycle around your school"></svg>
+    </figure>
   </div>
 </section>
 
@@ -216,6 +219,6 @@
   <span class="mono">khelkud.in</span>
 </footer>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>
