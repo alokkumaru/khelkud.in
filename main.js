@@ -67,40 +67,12 @@
   redraw();
   window.addEventListener("resize", redraw);
 
-  // Decisions: the list drives the evidence panel
-  const rows = [...document.querySelectorAll(".decide-list li")];
-  const views = [...document.querySelectorAll(".evidence .view")];
-  let current = 0, held = false, seen = false;
-  function show(i) {
-    current = i;
-    views.forEach((v, k) => v.classList.toggle("on", k === i));
-    rows.forEach((row, k) => {
-      row.classList.toggle("on", k === i);
-      row.firstElementChild.setAttribute("aria-pressed", k === i);
-    });
-  }
-  rows.forEach((row, i) => ["click", "mouseenter", "focusin"].forEach(ev => row.addEventListener(ev, () => show(i))));
-
-  // Advance on its own while visible, pause while the visitor is exploring
-  const stage = document.querySelector(".decide-body");
-  stage.addEventListener("mouseenter", () => held = true);
-  stage.addEventListener("mouseleave", () => held = false);
-  stage.addEventListener("focusin", () => held = true);
-  stage.addEventListener("focusout", () => held = false);
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => seen = es[0].isIntersecting, { threshold: 0.4 }).observe(stage);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => { if (seen && !held) show((current + 1) % rows.length); }, 3200);
-  }
-
   // Raised tiles behind the closing banner
   const deco = document.querySelector(".deco");
   for (let i = 0; i < 48; i++) deco.appendChild(document.createElement("i"));
 
-  // Footer shortcuts open the matching decision
-  document.querySelectorAll("[data-decision]").forEach(a => a.addEventListener("click", () => rows[a.dataset.decision].querySelector("button").click()));
-
   // Scroll reveal
-  const targets = document.querySelectorAll(".block-head, .block-body, .decide-head, .decide-body, .report-head, .report-body, .contact-inner");
+  const targets = document.querySelectorAll(".block-head, .block-body, .flow-head, .flow-body, .contact-inner");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
