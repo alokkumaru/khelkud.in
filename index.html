@@ -21,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1a3a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f3f6fb' stroke-width='1.6' stroke-dasharray='2 2.4'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='%23f3f6fb' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%237fa2ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
   <nav>
     <a href="#decisions">Decisions</a>
     <a href="#value">What you get</a>
+    <a href="#cases">Case studies</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </nav>
 </header>
@@ -42,7 +43,6 @@
 
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="kicker">School market intelligence · India</p>
     <h1>Evidence for your school's <em>next big decision.</em></h1>
     <p class="lede">Catchment benchmarks your school against the schools parents actually compare it with: enrolment growth, fee trends, new entrants, infrastructure and what parents say. So you can decide on fees, capacity, curriculum and marketing with the market in view.</p>
     <div class="hero-actions">
@@ -51,13 +51,34 @@
     </div>
   </div>
 
-  <figure class="map" aria-label="Illustration: drive-time rings around your school, with competing schools marked">
-    <svg id="iso" viewBox="0 0 600 600" role="img"></svg>
-    <figcaption>
-      <span><i class="dot dot-in"></i>In competitive set</span>
-      <span><i class="dot dot-out"></i>Outside drive-time or fee band</span>
-      <span class="mono">Illustrative</span>
-    </figcaption>
+  <figure class="snap">
+    <div class="snap-head">
+      <p class="snap-title">Annual fee, ₹K</p>
+      <span class="snap-tag mono">Sample data</span>
+    </div>
+    <p class="snap-legend"><span><i class="key key-you"></i>Your school</span><span><i class="key key-set"></i>Competitive-set median</span></p>
+    <div class="chart" id="feechart"></div>
+    <div class="tiles">
+      <div class="tile">
+        <span>Seats filled</span><b>85%</b>
+        <div class="meter" aria-hidden="true"><i style="width:85%"></i></div>
+        <small>Full by AY29</small>
+      </div>
+      <div class="tile">
+        <span>Sentiment</span><b>0.57</b>
+        <div class="meter" aria-hidden="true"><i style="width:57%"></i></div>
+        <small>Rivals' median 0.29</small>
+      </div>
+      <div class="tile">
+        <span>Infrastructure</span><b>11<em>/12</em></b>
+        <div class="segs" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></div>
+        <small>Rivals' median 7.5</small>
+      </div>
+    </div>
+    <div class="sr-only"><table>
+      <caption>Annual fee in ₹ thousand, sample data</caption>
+      <tr><th>Year</th><th>Your school</th><th>Competitive-set median</th></tr><tr><th>AY23</th><td>166</td><td>148</td></tr><tr><th>AY24</th><td>181</td><td>158</td></tr><tr><th>AY25</th><td>198</td><td>169</td></tr><tr><th>AY26</th><td>216</td><td>180</td></tr><tr><th>AY27</th><td>236</td><td>192</td></tr>
+    </table></div>
   </figure>
 </section>
 
@@ -203,22 +224,160 @@
   </div>
 </section>
 
+<section class="cases" id="cases">
+  <div class="wrap">
+    <header class="decide-head">
+      <p class="section-no mono">04</p>
+      <h2>Case studies</h2>
+      <p class="sub">One for each decision. These are illustrative scenarios built on sample data, not client results.</p>
+    </header>
+    <div class="case-row" tabindex="0" aria-label="Case studies, scrolls sideways">
+      <article class="case" data-title="Testing a 14% fee hike before announcing it">
+        <span class="case-tag mono">Fee change</span>
+        <p class="case-num">9%</p>
+        <p class="case-metric">Fee revision the market could carry, against a planned 14%</p>
+        <p class="case-text">A planned fee hike, tested against what comparable schools charge and what parents say about value.</p>
+        <div class="case-detail" hidden>
+          <h4>The question</h4><p>Can a single-campus school raise fees by 14% next year without losing admissions?</p>
+          <h4>What we looked at</h4><p>Fee and fee growth for every school in the competitive set, seats filled, and review sentiment, including how a rival’s hike had landed.</p>
+          <h4>What it showed</h4><p>The school already sat above the set median (₹236K against ₹192K) and had grown fees fastest. A rival’s 15% mid-year hike had taken its parent sentiment from 0.38 to −0.04.</p>
+          <h4>The call</h4><p>Revise by 9%, announce before admissions open, and tie it to upgrades parents can see.</p>
+        </div>
+        <button type="button" class="case-btn">Read the case study</button>
+      </article>
+      <article class="case" data-title="When to build, and how much">
+        <span class="case-tag mono">Capacity increase</span>
+        <p class="case-num">AY29</p>
+        <p class="case-metric">The year the seats run out at current growth</p>
+        <p class="case-text">A new block sized to catchment demand, with an eye on the empty seats at recent entrants.</p>
+        <div class="case-detail" hidden>
+          <h4>The question</h4><p>Should the school add a new block now, and how large?</p>
+          <h4>What we looked at</h4><p>Five years of enrolment by school, seat utilisation, and how fast the recent entrants were filling.</p>
+          <h4>What it showed</h4><p>The school was 85% full and growing about 13% a year, so seats run out by AY29. About 46% of catchment growth had gone to three new, lower-priced schools.</p>
+          <h4>The call</h4><p>Build in two phases: the first ready for AY29, the second released only if admissions hold.</p>
+        </div>
+        <button type="button" class="case-btn">Read the case study</button>
+      </article>
+      <article class="case" data-title="Choosing an international programme">
+        <span class="case-tag mono">Curriculum change</span>
+        <p class="case-num">2 of 11</p>
+        <p class="case-metric">Competitors already offering an international board</p>
+        <p class="case-text">An IB or Cambridge question, answered by who already offers each and what parents would pay for.</p>
+        <div class="case-detail" hidden>
+          <h4>The question</h4><p>Should the school move from CBSE to an international board?</p>
+          <h4>What we looked at</h4><p>Boards and grades offered across the set, fee premiums at schools with international streams, and parent focus groups.</p>
+          <h4>What it showed</h4><p>Demand for an international option was real but narrow. Most parents valued CBSE for entrance exams and would not pay a premium to leave it.</p>
+          <h4>The call</h4><p>Add Cambridge from middle school as a parallel stream, not a whole-school switch.</p>
+        </div>
+        <button type="button" class="case-btn">Read the case study</button>
+      </article>
+      <article class="case" data-title="Finding where families were being lost">
+        <span class="case-tag mono">Marketing investment</span>
+        <p class="case-num">60%</p>
+        <p class="case-metric">Of lost admissions traced to three neighbourhoods</p>
+        <p class="case-text">Spend moved from city-wide hoardings to the places and messages that sway admissions.</p>
+        <div class="case-detail" hidden>
+          <h4>The question</h4><p>Admissions enquiries were not converting. Where should next year’s marketing budget go?</p>
+          <h4>What we looked at</h4><p>Enquiry and admission records by neighbourhood, drive times to competing schools, and what reviews praise or criticise.</p>
+          <h4>What it showed</h4><p>Most lost admissions came from three neighbourhoods near a new entrant. The school’s strengths in sports and teaching were barely visible to parents there.</p>
+          <h4>The call</h4><p>Concentrate spend on those three areas and lead with sports facilities and teacher stability.</p>
+        </div>
+        <button type="button" class="case-btn">Read the case study</button>
+      </article>
+      <article class="case" data-title="Screening schools for an investor">
+        <span class="case-tag mono">Strategic direction</span>
+        <p class="case-num">12 → 2</p>
+        <p class="case-metric">Acquisition targets screened down to a shortlist</p>
+        <p class="case-text">An investor entering a new city, screening schools on demand, fee headroom and reputation.</p>
+        <div class="case-detail" hidden>
+          <h4>The question</h4><p>Which schools in a new city are worth approaching?</p>
+          <h4>What we looked at</h4><p>Twelve candidate schools scored on catchment growth, fee headroom, infrastructure, parent sentiment and new supply nearby.</p>
+          <h4>What it showed</h4><p>Several looked strong on enrolment but sat next to new entrants or had falling sentiment. Two combined spare demand with room to raise fees.</p>
+          <h4>The call</h4><p>Open conversations with those two and revisit a third after its admissions season.</p>
+        </div>
+        <button type="button" class="case-btn">Read the case study</button>
+      </article>
+    </div>
+    <div class="case-nav">
+      <button type="button" data-dir="-1" aria-label="Previous case studies">←</button>
+      <button type="button" data-dir="1" aria-label="Next case studies">→</button>
+    </div>
+  </div>
+  <dialog id="case-dialog" aria-labelledby="case-title">
+    <button type="button" class="case-close" aria-label="Close">✕</button>
+    <span class="case-tag mono"></span>
+    <h3 id="case-title"></h3>
+    <div class="case-body"></div>
+    <p class="note mono">Illustrative scenario on sample data, not a client result.</p>
+    <a class="btn" href="#contact">Facing a similar call? <span aria-hidden="true">→</span></a>
+  </dialog>
+</section>
+
 <section class="contact" id="contact">
+  <div class="deco" aria-hidden="true"></div>
   <div class="wrap contact-inner">
-    <p class="kicker">Contact</p>
-    <h2>Facing a fee, capacity or curriculum call?</h2>
-    <p class="lede">For school groups, single-campus schools and investors in K-12. Send a line about what you're deciding and we'll reply with how we'd scope it.</p>
-    <a class="btn btn-light" id="email" href="#contact">Reach out <span aria-hidden="true">→</span></a>
+    <h2>From question to <em>decision.</em></h2>
+    <p class="lede">Bring us the call you’re weighing. We’ll tell you what your market says about it.</p>
+    <div class="contact-actions">
+      <a class="cta cta-solid" id="email" href="#contact">Start a conversation</a>
+      <a class="cta cta-line" href="#cases">See the case studies</a>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="wrap foot">
-  <span>© <span id="yr">2026</span> Catchment</span>
-  <span class="mono">khelkud.in</span>
+<footer class="foot">
+  <div class="wrap">
+    <nav class="foot-cols" aria-label="Footer">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+        <li><a href="#decisions">What we help decide</a></li>
+        <li><a href="#value">What you get</a></li>
+        <li><a href="#sample">Sample findings</a></li>
+        <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Decisions</h3>
+        <ul>
+        <li><a href="#decisions" data-decision="0">Strategic direction</a></li>
+        <li><a href="#decisions" data-decision="1">Fee change</a></li>
+        <li><a href="#decisions" data-decision="2">Capacity increase</a></li>
+        <li><a href="#decisions" data-decision="3">Curriculum change</a></li>
+        <li><a href="#decisions" data-decision="4">Marketing investment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What you get</h3>
+        <ul>
+        <li><a href="#value">Growth trends</a></li>
+        <li><a href="#value">Fee growth trends</a></li>
+        <li><a href="#value">Competitor analysis</a></li>
+        <li><a href="#value">Infrastructure benchmarking</a></li>
+        <li><a href="#value">Voice of customer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Case studies</h3>
+        <ul>
+        <li><a href="#cases">All case studies</a></li>
+        <li><a href="#cases" data-case="0">Testing a fee hike</a></li>
+        <li><a href="#cases" data-case="1">Adding a new block</a></li>
+        <li><a href="#cases" data-case="2">Choosing a programme</a></li>
+        <li><a href="#cases" data-case="3">Finding lost families</a></li>
+        <li><a href="#cases" data-case="4">Screening acquisitions</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="foot-base">
+      <span>© <span id="yr">2026</span> Catchment</span>
+      <span class="mono">khelkud.in</span>
+    </div>
+  </div>
 </footer>
 
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>

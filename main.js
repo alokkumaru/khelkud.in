@@ -1,102 +1,71 @@
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const svg = document.getElementById("iso");
-  const C = 300;
-
-  // Seeded RNG so the map looks the same on every visit
-  let seed = 20261211;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  // Shared harmonics: rings stretch along the same "roads", more so further out
-  const harm = [[2, 0.11], [3, 0.08], [5, 0.045], [7, 0.025]].map(([n, a]) => [n, a, rnd() * Math.PI * 2]);
-  const radius = (base, ang, k) => harm.reduce((r, [n, a, p]) => r + base * a * k * Math.sin(n * ang + p), base);
-
-  const el = (tag, attrs, parent = svg) => {
+  const el = (tag, attrs, parent) => {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
     parent.appendChild(e);
     return e;
   };
 
-  const ringPath = (base, k) => {
-    let d = "";
-    for (let i = 0; i <= 180; i++) {
-      const a = (i / 180) * Math.PI * 2;
-      const r = radius(base, a, k);
-      d += (i ? "L" : "M") + (C + r * Math.cos(a)).toFixed(1) + " " + (C + r * Math.sin(a)).toFixed(1);
-    }
-    return d + "Z";
-  };
+  // Hero chart (sample data): fee trend against the competitive-set median
+  const chart = document.getElementById("feechart");
+  const YEARS = ["AY23", "AY24", "AY25", "AY26", "AY27"];
+  const YOU = [166, 181, 198, 216, 236], SET = [148, 158, 169, 180, 192];
+  const tip = document.createElement("div");
+  tip.className = "tip"; tip.hidden = true;
+  let drawn = false;
 
-  // Faint road network
-  const roads = el("g", {});
-  for (let i = 0; i < 7; i++) {
-    const a = rnd() * Math.PI * 2, b = a + Math.PI + (rnd() - 0.5) * 0.9;
-    const bend = (rnd() - 0.5) * 120;
-    const x1 = C + 320 * Math.cos(a), y1 = C + 320 * Math.sin(a);
-    const x2 = C + 320 * Math.cos(b), y2 = C + 320 * Math.sin(b);
-    el("path", { class: "road", d: `M${x1} ${y1} Q${C + bend} ${C - bend} ${x2} ${y2}` }, roads);
-  }
-
-  const rings = [
-    { base: 82, k: 0.8, cls: "ring ring-1", label: "10 min" },
-    { base: 158, k: 1, cls: "ring ring-2", label: "20 min" },
-    { base: 238, k: 1.15, cls: "ring ring-3", label: "30 min" },
-  ];
-  const BAND = rings[1];
-
-  el("path", { class: "ring-fill fade", d: ringPath(BAND.base, BAND.k), style: "animation-delay:1.1s" });
-
-  rings.forEach((r, i) => {
-    const p = el("path", { class: r.cls + " draw", d: ringPath(r.base, r.k) });
-    const len = p.getTotalLength();
-    p.style.setProperty("--len", len);
-    p.style.animationDelay = i * 0.25 + "s";
-    p.addEventListener("animationend", () => {
-      p.classList.remove("draw");
-      p.style.removeProperty("stroke-dashoffset");
+  function drawChart() {
+    const W = chart.clientWidth, H = 210, L = 30, R = 50, T = 10, B = 26;
+    if (!W) return;
+    chart.textContent = "";
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, tabindex: 0, role: "img",
+      "aria-label": "Your school's fee rose from 166 to 236 thousand rupees between AY23 and AY27; the competitive-set median rose from 148 to 192. Use arrow keys for yearly values." }, chart);
+    const x = i => L + i * (W - L - R) / (YEARS.length - 1);
+    const y = v => T + (250 - v) / (250 - 125) * (H - T - B);
+    [150, 200, 250].forEach(v => {
+      el("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }, svg);
+      el("text", { class: "axis", x: 0, y: y(v) + 4 }, svg).textContent = v;
     });
-    // label on the ring at a fixed bearing
-    const ang = -Math.PI * 0.27;
-    const rr = radius(r.base, ang, r.k);
-    const x = C + rr * Math.cos(ang), y = C + rr * Math.sin(ang);
-    const g = el("g", { class: "fade", style: `animation-delay:${1 + i * 0.2}s` });
-    el("rect", { class: "ring-label-bg", x: x - 24, y: y - 9, width: 48, height: 18, rx: 9 }, g);
-    el("text", { class: "ring-label", x, y: y + 3.6, "text-anchor": "middle" }, g).textContent = r.label;
-  });
-
-  // Schools
-  const pts = [];
-  let tries = 0;
-  while (pts.length < 54 && tries++ < 2000) {
-    const a = rnd() * Math.PI * 2;
-    const d = 30 + Math.pow(rnd(), 0.8) * 262;
-    const x = C + d * Math.cos(a), y = C + d * Math.sin(a);
-    if (pts.some(p => Math.hypot(p.x - x, p.y - y) < 22)) continue;
-    if (Math.abs(x - C) < 70 && Math.abs(y - C) < 24) continue; // keep the "Your site" pill clear
-    // keep the ring labels readable
-    const la = -Math.PI * 0.27;
-    if (rings.some(r => { const rr = radius(r.base, la, r.k); return Math.hypot(C + rr * Math.cos(la) - x, C + rr * Math.sin(la) - y) < 34; })) continue;
-    const inside = d < radius(BAND.base, a, BAND.k) - 6;
-    // fee band: most inside schools qualify, a few don't
-    const inSet = inside && rnd() > 0.28;
-    pts.push({ x, y, d, inSet });
-  }
-  pts.sort((p, q) => p.d - q.d);
-  pts.forEach((p, i) => {
-    el("circle", {
-      class: (p.inSet ? "school-in" : "school-out") + " pop",
-      cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.inSet ? 5.2 : 4.2,
-      style: `animation-delay:${1.2 + i * 0.03}s`,
+    YEARS.forEach((n, i) => el("text", { class: "axis", x: x(i), y: H - 6, "text-anchor": "middle" }, svg).textContent = n);
+    const cross = el("line", { class: "cross", y1: T, y2: H - B, visibility: "hidden" }, svg);
+    const dots = [[SET, "set"], [YOU, "you"]].map(([data, cls]) => {
+      el("path", { class: `line line-${cls}${drawn ? "" : " draw"}`, pathLength: 1,
+        d: data.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("") }, svg);
+      el("circle", { class: `end end-${cls}`, cx: x(4), cy: y(data[4]), r: 4.5 }, svg);
+      el("text", { class: "end-label", x: x(4) + 10, y: y(data[4]) + 4 }, svg).textContent = "₹" + data[4] + "K";
+      return el("circle", { class: `end end-${cls}`, r: 4.5, visibility: "hidden" }, svg);
     });
-  });
+    drawn = true;
+    chart.appendChild(tip);
 
-  // Asset school
-  el("circle", { class: "asset-pulse", cx: C, cy: C, r: 16 });
-  const ag = el("g", { class: "pop", style: "animation-delay:.4s" });
-  el("rect", { class: "asset", x: C - 54, y: C - 12, width: 108, height: 24, rx: 12 }, ag);
-  el("circle", { cx: C - 41, cy: C, r: 4, fill: "#7fa2ff" }, ag);
-  el("text", { class: "asset-label", x: C + 6, y: C + 3.8, "text-anchor": "middle" }, ag).textContent = "Your school";
+    let at = -1;
+    const show = i => {
+      at = i;
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i));
+      [SET, YOU].forEach((d, k) => { dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(d[i])); });
+      [cross, ...dots].forEach(n => n.setAttribute("visibility", "visible"));
+      tip.innerHTML = `<b>${YEARS[i]}</b><span><i class="key key-you"></i>₹${YOU[i]}K</span><span><i class="key key-set"></i>₹${SET[i]}K</span>`;
+      tip.hidden = false;
+      tip.style.left = Math.min(Math.max(x(i) - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + "px";
+    };
+    const hide = () => { at = -1; tip.hidden = true; [cross, ...dots].forEach(n => n.setAttribute("visibility", "hidden")); };
+    svg.addEventListener("pointermove", e => {
+      const px = e.clientX - svg.getBoundingClientRect().left;
+      show(Math.max(0, Math.min(4, Math.round((px - L) / (W - L - R) * 4))));
+    });
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      show(Math.max(0, Math.min(4, (at < 0 ? 4 : at) + (e.key === "ArrowLeft" ? -1 : 1))));
+    });
+  }
+  let lastWidth = 0;
+  const redraw = () => { if (chart.clientWidth !== lastWidth) { lastWidth = chart.clientWidth; drawChart(); } };
+  redraw();
+  window.addEventListener("resize", redraw);
 
   // Decision wheel: list and diagram stay in step
   const wheel = document.getElementById("wheel");
@@ -148,6 +117,45 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(() => { if (seen && !held) show((current + 1) % nodes.length); }, 3200);
   }
+
+  // Case studies: sideways row with a reader dialog
+  const row = document.querySelector(".case-row");
+  const arrows = [...document.querySelectorAll(".case-nav button")];
+  const syncArrows = () => {
+    arrows[0].disabled = row.scrollLeft < 8;
+    arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+  };
+  arrows.forEach(b => b.addEventListener("click", () => {
+    const card = row.querySelector(".case").offsetWidth + 20;
+    row.scrollBy({ left: card * b.dataset.dir, behavior: "smooth" });
+  }));
+  row.addEventListener("scroll", syncArrows, { passive: true });
+  window.addEventListener("resize", syncArrows);
+  syncArrows();
+
+  const dialog = document.getElementById("case-dialog");
+  document.querySelectorAll(".case").forEach(card => card.querySelector(".case-btn").addEventListener("click", () => {
+    dialog.querySelector(".case-tag").textContent = card.querySelector(".case-tag").textContent;
+    dialog.querySelector("h3").textContent = card.dataset.title;
+    dialog.querySelector(".case-body").innerHTML = card.querySelector(".case-detail").innerHTML;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (typeof gtag === "function") gtag("event", "case_study_open", { case_title: card.dataset.title });
+  }));
+  dialog.querySelector(".case-close").addEventListener("click", () => dialog.close());
+  dialog.querySelector(".btn").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); }); // backdrop
+
+  // Raised tiles behind the closing banner
+  const deco = document.querySelector(".deco");
+  for (let i = 0; i < 48; i++) deco.appendChild(document.createElement("i"));
+
+  // Footer shortcuts open the matching decision or case study
+  document.querySelectorAll("[data-decision]").forEach(a => a.addEventListener("click", () => rows[a.dataset.decision].querySelector("button").click()));
+  document.querySelectorAll("[data-case]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.querySelectorAll(".case-btn")[a.dataset.case].click();
+  }));
 
   // Scroll reveal
   const targets = document.querySelectorAll(".block-head, .block-body, .decide-head, .decide-body, .contact-inner");
