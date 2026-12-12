@@ -67,6 +67,41 @@
   redraw();
   window.addEventListener("resize", redraw);
 
+  // Decision cards: swipe on touch and trackpads, drag with a mouse, or step with the arrows
+  const row = document.querySelector(".steps");
+  const arrows = [...document.querySelectorAll(".row-nav button")];
+  const syncArrows = () => {
+    arrows[0].disabled = row.scrollLeft < 8;
+    arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+  };
+  const stepWidth = () => row.children[1].offsetLeft - row.children[0].offsetLeft;
+  arrows.forEach(b => b.addEventListener("click", () => row.scrollBy({ left: stepWidth() * b.dataset.dir, behavior: "smooth" })));
+  row.addEventListener("scroll", syncArrows, { passive: true });
+  window.addEventListener("resize", syncArrows);
+  syncArrows();
+
+  let from = null;
+  row.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    from = { x: e.clientX, left: row.scrollLeft };
+    row.classList.add("dragging");
+    row.setPointerCapture(e.pointerId);
+  });
+  row.addEventListener("pointermove", e => { if (from) row.scrollLeft = from.left - (e.clientX - from.x); });
+  const drop = e => {
+    if (!from) return;
+    const moved = from.x - e.clientX;
+    const start = Math.round(from.left / stepWidth());
+    from = null;
+    row.classList.remove("dragging");
+    // a short flick is enough to move on one card
+    const target = Math.abs(moved) > 40 ? Math.round(row.scrollLeft / stepWidth()) : start;
+    const next = Math.abs(moved) > 40 && target === start ? start + Math.sign(moved) : target;
+    row.scrollTo({ left: next * stepWidth(), behavior: "smooth" });
+  };
+  row.addEventListener("pointerup", drop);
+  row.addEventListener("pointercancel", drop);
+
   // Raised tiles behind the closing banner
   const deco = document.querySelector(".deco");
   for (let i = 0; i < 48; i++) deco.appendChild(document.createElement("i"));

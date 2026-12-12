@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -81,8 +81,8 @@
   </figure>
 </section>
 
-<section class="flow wrap" id="decisions">
-  <header class="flow-head">
+<section class="flow" id="decisions">
+  <header class="flow-head wrap">
     <div>
       <p class="eyebrow"><span class="mono">01</span> What we help you decide</p>
       <h2>Every big school call <span>needs the market in view.</span></h2>
@@ -90,22 +90,24 @@
     <p>Every engagement starts from a decision on your table, not a generic market report.</p>
   </header>
   <div class="flow-body">
-    <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <ol class="steps">
+    <ol class="steps" tabindex="0" aria-label="Decisions, swipe or use the arrows to see more">
       <li class="step">
+        <div class="step-card">
         <div class="art art-a" aria-hidden="true">
           <div class="mini">
             <span class="mini-tag">Market shift</span>
             <strong>New schools are taking the growth</strong>
-            <span class="mini-row"><span>Your position</span><b>Review</b></span>
+            <span class="mini-row"><span>Your move</span><b>Review</b></span>
           </div>
           <span class="chip">Catchment view</span>
         </div>
         <p class="step-no mono">01</p>
         <h3>Strategic direction</h3>
         <p>Where is your catchment heading, and where should your school stand in it?</p>
+        </div>
       </li>
       <li class="step">
+        <div class="step-card">
         <div class="art art-c" aria-hidden="true">
           <div class="mini">
             <span class="mini-tag">Fee review</span>
@@ -117,8 +119,10 @@
         <p class="step-no mono">02</p>
         <h3>Fee change</h3>
         <p>How much room is there to raise fees, and what would it cost you in goodwill?</p>
+        </div>
       </li>
       <li class="step">
+        <div class="step-card">
         <div class="art art-b" aria-hidden="true">
           <div class="mini">
             <span class="mini-tag">Capacity</span>
@@ -130,8 +134,10 @@
         <p class="step-no mono">03</p>
         <h3>Capacity increase</h3>
         <p>When will you run out of seats, and is the demand there to fill a new block?</p>
+        </div>
       </li>
       <li class="step">
+        <div class="step-card">
         <div class="art art-d" aria-hidden="true">
           <div class="mini">
             <span class="mini-tag">Curriculum</span>
@@ -143,8 +149,10 @@
         <p class="step-no mono">04</p>
         <h3>Curriculum change</h3>
         <p>Which board do parents in your catchment want, and who already offers it?</p>
+        </div>
       </li>
       <li class="step">
+        <div class="step-card">
         <div class="art art-e" aria-hidden="true">
           <div class="mini">
             <span class="mini-tag">Marketing</span>
@@ -156,8 +164,13 @@
         <p class="step-no mono">05</p>
         <h3>Marketing investment</h3>
         <p>Where are you losing families, and which message will move them?</p>
+        </div>
       </li>
     </ol>
+    <div class="row-nav">
+      <button type="button" data-dir="-1" aria-label="Previous decisions">←</button>
+      <button type="button" data-dir="1" aria-label="Next decisions">→</button>
+    </div>
     <p class="flow-more">Something else on your table? <a href="#contact">Reach out →</a></p>
   </div>
 </section>
@@ -234,7 +247,7 @@
   </header>
   <div class="block-body findings">
     <div class="finding"><b>~46%</b><div><h3 class="mono">Enrolment growth</h3><p>of catchment growth went to three new schools, all priced below yours.</p></div></div>
-    <div class="finding"><b>9.2%</b><div><h3 class="mono">Fee increase</h3><p>is how fast your fees rose each year, against 6.7% for the schools around you.</p></div></div>
+    <div class="finding"><b>6.7%</b><div><h3 class="mono">Fee increase</h3><p>is how fast competing schools raised fees each year, against 9.2% by you.</p></div></div>
     <div class="finding"><b>0.38 → −0.04</b><div><h3 class="mono">Parent sentiment</h3><p>is how far a nearby school’s score fell after it raised fees mid-year.</p></div></div>
   </div>
 </section>
@@ -293,6 +306,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=15" defer></script>
+<script src="main.js?v=19" defer></script>
 </body>
 </html>
