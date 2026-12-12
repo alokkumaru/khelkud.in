@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -243,16 +243,57 @@
 </div>
 </section>
 
-<section class="block wrap" id="sample">
-  <header class="block-head">
-    <p class="section-no mono">03</p>
-    <h2>What a report finds</h2>
-    <p class="sub">Three findings from a sample assessment, built on dummy data.</p>
+<section class="report wrap" id="sample">
+  <header class="report-head">
+    <div>
+      <p class="eyebrow">What a report finds</p>
+      <h2>Your market is moving. <span>See where it’s heading.</span></h2>
+    </div>
+    <p>We track enrolment, fees and parent sentiment across the schools around you, so you see what is changing before it shows up in your admissions.</p>
   </header>
-  <div class="block-body findings">
-    <div class="finding"><b>~46%</b><p>of catchment growth went to three new, lower-priced schools.</p></div>
-    <div class="finding"><b>AY29</b><p>is when the school runs out of seats.</p></div>
-    <div class="finding"><b>0.38 → −0.04</b><p>is what a mid-year fee hike did to a rival’s parent sentiment.</p></div>
+  <div class="report-body">
+    <div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
+    <ol class="trends">
+      <li class="trend">
+        <div class="art art-a" aria-hidden="true">
+          <div class="mini">
+            <span class="mini-tag">Enrolment</span>
+            <strong>Seats run out in AY29</strong>
+            <span class="mini-row"><span>Your school</span><b>+13% a year</b></span><svg class="mini-line" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,42 40,38 80,33 120,24 160,16 200,6"/></svg>
+          </div>
+          <span class="chip">New school nearby</span>
+        </div>
+        <p class="trend-no mono">01</p>
+        <h3>Enrolment growth</h3>
+        <p>Who is gaining students in your catchment, who is losing them, and when your seats will run out.</p>
+      </li>
+      <li class="trend">
+        <div class="art art-b" aria-hidden="true">
+          <div class="mini">
+            <span class="mini-tag">Fees</span>
+            <strong>Fees up 9% a year</strong>
+            <span class="mini-row"><span>Your school</span><b>₹236K</b></span><span class="mini-row"><span>Nearby median</span><b>₹192K</b></span>
+          </div>
+          <span class="chip">Compared school by school</span>
+        </div>
+        <p class="trend-no mono">02</p>
+        <h3>Fee increase</h3>
+        <p>How fees have moved school by school, and how much room there is before parents push back.</p>
+      </li>
+      <li class="trend">
+        <div class="art art-c" aria-hidden="true">
+          <div class="mini">
+            <span class="mini-tag">Parent voice</span>
+            <strong>“Great teachers, crowded buses.”</strong>
+            <span class="mini-row"><span>Teaching</span><b>Praised</b></span><span class="mini-row"><span>Transport</span><b>Concern</b></span>
+          </div>
+          <span class="chip">Themes from reviews</span>
+        </div>
+        <p class="trend-no mono">03</p>
+        <h3>Parent sentiment</h3>
+        <p>What parents praise and complain about, and which events changed their view.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -278,7 +319,7 @@
         <ul>
         <li><a href="#decisions">What we help decide</a></li>
         <li><a href="#value">What you get</a></li>
-        <li><a href="#sample">Sample findings</a></li>
+        <li><a href="#sample">What a report finds</a></li>
         <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -310,6 +351,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=12" defer></script>
+<script src="main.js?v=14" defer></script>
 </body>
 </html>

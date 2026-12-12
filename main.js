@@ -100,7 +100,7 @@
   document.querySelectorAll("[data-decision]").forEach(a => a.addEventListener("click", () => rows[a.dataset.decision].querySelector("button").click()));
 
   // Scroll reveal
-  const targets = document.querySelectorAll(".block-head, .block-body, .decide-head, .decide-body, .contact-inner");
+  const targets = document.querySelectorAll(".block-head, .block-body, .decide-head, .decide-body, .report-head, .report-body, .contact-inner");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
