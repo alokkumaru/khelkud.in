@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -34,7 +34,6 @@
   <nav>
     <a href="#decisions">Decisions</a>
     <a href="#value">What you get</a>
-    <a href="#cases">Case studies</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </nav>
 </header>
@@ -124,9 +123,59 @@
     </ul>
     <p class="decide-more">Something else on your table? <a href="#contact">Reach out →</a></p>
     </div>
-    <figure class="wheel">
-      <svg id="wheel" viewBox="0 0 580 480" role="img" aria-label="The five decisions arranged in a cycle around your school"></svg>
-    </figure>
+    <div class="evidence">
+      <span class="evidence-tag mono">Sample data</span>
+      <div class="view on">
+        <h3>Share of five-year catchment growth</h3>
+        <ul>
+          <li class=on><span>Three new schools</span><i style="--w:92%"></i><b>46%</b></li>
+          <li><span>Established rivals</span><i style="--w:64%"></i><b>32%</b></li>
+          <li><span>Your school</span><i style="--w:44%"></i><b>22%</b></li>
+        </ul>
+        <p>Growth is moving to newer, lower-priced schools.</p>
+      </div>
+      <div class="view">
+        <h3>Annual fee, ₹K</h3>
+        <ul>
+          <li><span>Premium rival</span><i style="--w:100%"></i><b>292</b></li>
+          <li class=on><span>Your school</span><i style="--w:81%"></i><b>236</b></li>
+          <li><span>New entrant</span><i style="--w:68%"></i><b>199</b></li>
+          <li><span>Established rival</span><i style="--w:63%"></i><b>184</b></li>
+          <li><span>Value rival</span><i style="--w:62%"></i><b>180</b></li>
+        </ul>
+        <p>Already second highest, so a large hike tests goodwill.</p>
+      </div>
+      <div class="view">
+        <h3>Demand against your capacity</h3>
+        <ul>
+          <li><span>AY27</span><i style="--w:79%"></i><b>85%</b></li>
+          <li><span>AY28</span><i style="--w:89%"></i><b>96%</b></li>
+          <li class=on><span>AY29</span><i style="--w:100%"></i><b>108%</b></li>
+        </ul>
+        <p>Demand passes capacity in AY29.</p>
+      </div>
+      <div class="view">
+        <h3>Schools in the set offering each board</h3>
+        <ul>
+          <li><span>CBSE</span><i style="--w:100%"></i><b>8</b></li>
+          <li><span>ICSE</span><i style="--w:25%"></i><b>2</b></li>
+          <li class=on><span>Cambridge</span><i style="--w:25%"></i><b>2</b></li>
+          <li><span>IB</span><i style="--w:0%"></i><b>0</b></li>
+        </ul>
+        <p>International options are thin: only two schools offer one.</p>
+      </div>
+      <div class="view">
+        <h3>Parent sentiment score</h3>
+        <ul>
+          <li><span>Established rival</span><i style="--w:100%"></i><b>0.68</b></li>
+          <li class=on><span>Your school</span><i style="--w:84%"></i><b>0.57</b></li>
+          <li><span>New entrant</span><i style="--w:49%"></i><b>0.33</b></li>
+          <li><span>Value rival</span><i style="--w:35%"></i><b>0.24</b></li>
+          <li><span>Premium rival</span><i style="--w:10%"></i><b>0.07</b></li>
+        </ul>
+        <p>Second best liked. Lead your message with that.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -198,119 +247,13 @@
   <header class="block-head">
     <p class="section-no mono">03</p>
     <h2>What a report finds</h2>
-    <p class="sub">Findings from a sample competitive assessment of one school against eleven competitors.</p>
+    <p class="sub">Three findings from a sample assessment, built on dummy data.</p>
   </header>
-  <div class="block-body">
-    <div class="findings">
-      <div class="finding"><b>~46%</b><p>of five-year catchment growth went to three schools that opened in the last three years, all priced 9–25% lower.</p><span class="mono">Competitor analysis</span></div>
-      <div class="finding"><b>AY29</b><p>is when the school runs out of seats: 85% full today and growing ~13% a year.</p><span class="mono">Growth trends</span></div>
-      <div class="finding"><b>0.38 → −0.04</b><p>A rival's parent sentiment after a 15% mid-year fee hike, which was later partly reversed.</p><span class="mono">Voice of customer</span></div>
-    </div>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th>School</th><th class="num">Fee (₹K)</th><th class="num">Fee growth p.a.</th><th class="num">Seats filled</th><th class="num">Sentiment</th><th class="num">Infra /12</th><th>Note</th></tr>
-        </thead>
-        <tbody>
-          <tr class="asset-row"><td>Your school</td><td class="num">236</td><td class="num">9.2%</td><td class="num">85%</td><td class="num">0.57</td><td class="num">11</td><td>Fastest fee growth, backed by demand</td></tr>
-          <tr><td>Premium rival</td><td class="num">292</td><td class="num">4.9%</td><td class="num">64%</td><td class="num">0.07</td><td class="num">8</td><td>Highest fee, weakest sports offer</td></tr>
-          <tr><td>Established rival</td><td class="num">184</td><td class="num">7.8%</td><td class="num">98%</td><td class="num">0.68</td><td class="num">8</td><td>Full; demand spills to others</td></tr>
-          <tr><td>New entrant</td><td class="num">199</td><td class="num">6.9%</td><td class="num">56%</td><td class="num">0.33</td><td class="num">7</td><td>Lost principal and six teachers</td></tr>
-          <tr><td>Value rival</td><td class="num">180</td><td class="num">6.5%</td><td class="num">41%</td><td class="num">0.24</td><td class="num">5</td><td>Safety complaints after bus accident</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note mono">Sample report on dummy data. A real report names every school and sources every figure.</p>
+  <div class="block-body findings">
+    <div class="finding"><b>~46%</b><p>of catchment growth went to three new, lower-priced schools.</p></div>
+    <div class="finding"><b>AY29</b><p>is when the school runs out of seats.</p></div>
+    <div class="finding"><b>0.38 → −0.04</b><p>is what a mid-year fee hike did to a rival’s parent sentiment.</p></div>
   </div>
-</section>
-
-<section class="cases" id="cases">
-  <div class="wrap">
-    <header class="decide-head">
-      <p class="section-no mono">04</p>
-      <h2>Case studies</h2>
-      <p class="sub">One for each decision. These are illustrative scenarios built on sample data, not client results.</p>
-    </header>
-    <div class="case-row" tabindex="0" aria-label="Case studies, scrolls sideways">
-      <article class="case" data-title="Testing a 14% fee hike before announcing it">
-        <span class="case-tag mono">Fee change</span>
-        <p class="case-num">9%</p>
-        <p class="case-metric">Fee revision the market could carry, against a planned 14%</p>
-        <p class="case-text">A planned fee hike, tested against what comparable schools charge and what parents say about value.</p>
-        <div class="case-detail" hidden>
-          <h4>The question</h4><p>Can a single-campus school raise fees by 14% next year without losing admissions?</p>
-          <h4>What we looked at</h4><p>Fee and fee growth for every school in the competitive set, seats filled, and review sentiment, including how a rival’s hike had landed.</p>
-          <h4>What it showed</h4><p>The school already sat above the set median (₹236K against ₹192K) and had grown fees fastest. A rival’s 15% mid-year hike had taken its parent sentiment from 0.38 to −0.04.</p>
-          <h4>The call</h4><p>Revise by 9%, announce before admissions open, and tie it to upgrades parents can see.</p>
-        </div>
-        <button type="button" class="case-btn">Read the case study</button>
-      </article>
-      <article class="case" data-title="When to build, and how much">
-        <span class="case-tag mono">Capacity increase</span>
-        <p class="case-num">AY29</p>
-        <p class="case-metric">The year the seats run out at current growth</p>
-        <p class="case-text">A new block sized to catchment demand, with an eye on the empty seats at recent entrants.</p>
-        <div class="case-detail" hidden>
-          <h4>The question</h4><p>Should the school add a new block now, and how large?</p>
-          <h4>What we looked at</h4><p>Five years of enrolment by school, seat utilisation, and how fast the recent entrants were filling.</p>
-          <h4>What it showed</h4><p>The school was 85% full and growing about 13% a year, so seats run out by AY29. About 46% of catchment growth had gone to three new, lower-priced schools.</p>
-          <h4>The call</h4><p>Build in two phases: the first ready for AY29, the second released only if admissions hold.</p>
-        </div>
-        <button type="button" class="case-btn">Read the case study</button>
-      </article>
-      <article class="case" data-title="Choosing an international programme">
-        <span class="case-tag mono">Curriculum change</span>
-        <p class="case-num">2 of 11</p>
-        <p class="case-metric">Competitors already offering an international board</p>
-        <p class="case-text">An IB or Cambridge question, answered by who already offers each and what parents would pay for.</p>
-        <div class="case-detail" hidden>
-          <h4>The question</h4><p>Should the school move from CBSE to an international board?</p>
-          <h4>What we looked at</h4><p>Boards and grades offered across the set, fee premiums at schools with international streams, and parent focus groups.</p>
-          <h4>What it showed</h4><p>Demand for an international option was real but narrow. Most parents valued CBSE for entrance exams and would not pay a premium to leave it.</p>
-          <h4>The call</h4><p>Add Cambridge from middle school as a parallel stream, not a whole-school switch.</p>
-        </div>
-        <button type="button" class="case-btn">Read the case study</button>
-      </article>
-      <article class="case" data-title="Finding where families were being lost">
-        <span class="case-tag mono">Marketing investment</span>
-        <p class="case-num">60%</p>
-        <p class="case-metric">Of lost admissions traced to three neighbourhoods</p>
-        <p class="case-text">Spend moved from city-wide hoardings to the places and messages that sway admissions.</p>
-        <div class="case-detail" hidden>
-          <h4>The question</h4><p>Admissions enquiries were not converting. Where should next year’s marketing budget go?</p>
-          <h4>What we looked at</h4><p>Enquiry and admission records by neighbourhood, drive times to competing schools, and what reviews praise or criticise.</p>
-          <h4>What it showed</h4><p>Most lost admissions came from three neighbourhoods near a new entrant. The school’s strengths in sports and teaching were barely visible to parents there.</p>
-          <h4>The call</h4><p>Concentrate spend on those three areas and lead with sports facilities and teacher stability.</p>
-        </div>
-        <button type="button" class="case-btn">Read the case study</button>
-      </article>
-      <article class="case" data-title="Screening schools for an investor">
-        <span class="case-tag mono">Strategic direction</span>
-        <p class="case-num">12 → 2</p>
-        <p class="case-metric">Acquisition targets screened down to a shortlist</p>
-        <p class="case-text">An investor entering a new city, screening schools on demand, fee headroom and reputation.</p>
-        <div class="case-detail" hidden>
-          <h4>The question</h4><p>Which schools in a new city are worth approaching?</p>
-          <h4>What we looked at</h4><p>Twelve candidate schools scored on catchment growth, fee headroom, infrastructure, parent sentiment and new supply nearby.</p>
-          <h4>What it showed</h4><p>Several looked strong on enrolment but sat next to new entrants or had falling sentiment. Two combined spare demand with room to raise fees.</p>
-          <h4>The call</h4><p>Open conversations with those two and revisit a third after its admissions season.</p>
-        </div>
-        <button type="button" class="case-btn">Read the case study</button>
-      </article>
-    </div>
-    <div class="case-nav">
-      <button type="button" data-dir="-1" aria-label="Previous case studies">←</button>
-      <button type="button" data-dir="1" aria-label="Next case studies">→</button>
-    </div>
-  </div>
-  <dialog id="case-dialog" aria-labelledby="case-title">
-    <button type="button" class="case-close" aria-label="Close">✕</button>
-    <span class="case-tag mono"></span>
-    <h3 id="case-title"></h3>
-    <div class="case-body"></div>
-    <p class="note mono">Illustrative scenario on sample data, not a client result.</p>
-    <a class="btn" href="#contact">Facing a similar call? <span aria-hidden="true">→</span></a>
-  </dialog>
 </section>
 
 <section class="contact" id="contact">
@@ -320,7 +263,7 @@
     <p class="lede">Bring us the call you’re weighing. We’ll tell you what your market says about it.</p>
     <div class="contact-actions">
       <a class="cta cta-solid" id="email" href="#contact">Start a conversation</a>
-      <a class="cta cta-line" href="#cases">See the case studies</a>
+      <a class="cta cta-line" href="#decisions">What we help decide</a>
     </div>
   </div>
 </section>
@@ -359,17 +302,6 @@
         <li><a href="#value">Voice of customer</a></li>
         </ul>
       </div>
-      <div>
-        <h3>Case studies</h3>
-        <ul>
-        <li><a href="#cases">All case studies</a></li>
-        <li><a href="#cases" data-case="0">Testing a fee hike</a></li>
-        <li><a href="#cases" data-case="1">Adding a new block</a></li>
-        <li><a href="#cases" data-case="2">Choosing a programme</a></li>
-        <li><a href="#cases" data-case="3">Finding lost families</a></li>
-        <li><a href="#cases" data-case="4">Screening acquisitions</a></li>
-        </ul>
-      </div>
     </nav>
     <div class="foot-base">
       <span>© <span id="yr">2026</span> Catchment</span>
@@ -378,6 +310,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=8" defer></script>
+<script src="main.js?v=12" defer></script>
 </body>
 </html>

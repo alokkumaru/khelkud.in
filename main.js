@@ -67,44 +67,18 @@
   redraw();
   window.addEventListener("resize", redraw);
 
-  // Decision wheel: list and diagram stay in step
-  const wheel = document.getElementById("wheel");
+  // Decisions: the list drives the evidence panel
   const rows = [...document.querySelectorAll(".decide-list li")];
-  const nodes = [["Growth", "Strategy"], ["Fee trends", "Fees"], ["Enrolment", "Capacity"], ["Parent voice", "Curriculum"], ["Sentiment", "Marketing"]];
-  const WX = 290, WY = 244, WR = 142, STEP = 360 / nodes.length;
-  const at = (i, r) => { const a = (i * STEP - 90) * Math.PI / 180; return [WX + r * Math.cos(a), WY + r * Math.sin(a)]; };
-
-  [232, 190].forEach(r => el("circle", { class: "wheel-halo", cx: WX, cy: WY, r }, wheel));
-  el("circle", { class: "wheel-track", cx: WX, cy: WY, r: WR }, wheel);
-  const [sx, sy] = at(-1, WR), [ex, ey] = at(0, WR);
-  const arc = el("path", { class: "wheel-arc", d: `M${sx} ${sy} A${WR} ${WR} 0 0 1 ${ex} ${ey}` }, wheel);
-  el("text", { class: "wheel-centre", x: WX, y: WY + 9, "text-anchor": "middle" }, wheel).textContent = "Your school";
-
-  // where each label sits relative to its node
-  const place = [[0, -48, "middle"], [20, -4, "start"], [14, 34, "start"], [-14, 34, "end"], [-20, -4, "end"]];
-  const marks = nodes.map(([kicker, name], i) => {
-    const [x, y] = at(i, WR), [dx, dy, anchor] = place[i];
-    const g = el("g", { class: "wheel-node" }, wheel);
-    el("circle", { cx: x, cy: y, r: 9 }, g);
-    el("text", { class: "wheel-kicker", x: x + dx, y: y + dy, "text-anchor": anchor }, g).textContent = kicker.toUpperCase();
-    el("text", { class: "wheel-name", x: x + dx, y: y + dy + 25, "text-anchor": anchor }, g).textContent = name;
-    g.addEventListener("click", () => show(i));
-    g.addEventListener("mouseenter", () => show(i));
-    return g;
-  });
-
-  let current = 0, turn = 0, held = false, seen = false;
+  const views = [...document.querySelectorAll(".evidence .view")];
+  let current = 0, held = false, seen = false;
   function show(i) {
-    turn += ((i - current) % nodes.length + nodes.length) % nodes.length; // always travel clockwise
     current = i;
-    arc.style.transform = `rotate(${turn * STEP}deg)`;
-    marks.forEach((m, k) => m.classList.toggle("on", k === i));
+    views.forEach((v, k) => v.classList.toggle("on", k === i));
     rows.forEach((row, k) => {
       row.classList.toggle("on", k === i);
       row.firstElementChild.setAttribute("aria-pressed", k === i);
     });
   }
-  show(0);
   rows.forEach((row, i) => ["click", "mouseenter", "focusin"].forEach(ev => row.addEventListener(ev, () => show(i))));
 
   // Advance on its own while visible, pause while the visitor is exploring
@@ -115,47 +89,15 @@
   stage.addEventListener("focusout", () => held = false);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => seen = es[0].isIntersecting, { threshold: 0.4 }).observe(stage);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => { if (seen && !held) show((current + 1) % nodes.length); }, 3200);
+    setInterval(() => { if (seen && !held) show((current + 1) % rows.length); }, 3200);
   }
-
-  // Case studies: sideways row with a reader dialog
-  const row = document.querySelector(".case-row");
-  const arrows = [...document.querySelectorAll(".case-nav button")];
-  const syncArrows = () => {
-    arrows[0].disabled = row.scrollLeft < 8;
-    arrows[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
-  };
-  arrows.forEach(b => b.addEventListener("click", () => {
-    const card = row.querySelector(".case").offsetWidth + 20;
-    row.scrollBy({ left: card * b.dataset.dir, behavior: "smooth" });
-  }));
-  row.addEventListener("scroll", syncArrows, { passive: true });
-  window.addEventListener("resize", syncArrows);
-  syncArrows();
-
-  const dialog = document.getElementById("case-dialog");
-  document.querySelectorAll(".case").forEach(card => card.querySelector(".case-btn").addEventListener("click", () => {
-    dialog.querySelector(".case-tag").textContent = card.querySelector(".case-tag").textContent;
-    dialog.querySelector("h3").textContent = card.dataset.title;
-    dialog.querySelector(".case-body").innerHTML = card.querySelector(".case-detail").innerHTML;
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    if (typeof gtag === "function") gtag("event", "case_study_open", { case_title: card.dataset.title });
-  }));
-  dialog.querySelector(".case-close").addEventListener("click", () => dialog.close());
-  dialog.querySelector(".btn").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); }); // backdrop
 
   // Raised tiles behind the closing banner
   const deco = document.querySelector(".deco");
   for (let i = 0; i < 48; i++) deco.appendChild(document.createElement("i"));
 
-  // Footer shortcuts open the matching decision or case study
+  // Footer shortcuts open the matching decision
   document.querySelectorAll("[data-decision]").forEach(a => a.addEventListener("click", () => rows[a.dataset.decision].querySelector("button").click()));
-  document.querySelectorAll("[data-case]").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    document.querySelectorAll(".case-btn")[a.dataset.case].click();
-  }));
 
   // Scroll reveal
   const targets = document.querySelectorAll(".block-head, .block-body, .decide-head, .decide-body, .contact-inner");
